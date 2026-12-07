@@ -13,6 +13,44 @@
     <description>MaClean 更新</description>
     <language>zh</language>
     <item>
+      <title>MaClean 1.1.2</title>
+      <pubDate>Fri, 04 Dec 2026 03:32:57 +0000</pubDate>
+      <sparkle:version>202612041126</sparkle:version>
+      <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description xml:lang="en"><![CDATA[
+<h3>What's New</h3>
+<ul>
+<li>Now supports macOS 15 Sequoia and later (previously required macOS 26.1)</li>
+<li>When you empty the Trash after cleaning, MaClean shows progress (how many items are left) and the final result, and lets you know when Finder is waiting for your confirmation</li>
+<li>More accurate Full Disk Access status: after you grant access, MaClean reminds you to reopen it; after reopening, System Data is reanalyzed automatically, and categories that couldn't be fully read are marked</li>
+<li>The Menu Bar Appearance setting is temporarily hidden; the menu bar popover follows the system appearance</li>
+<li>The Cleanup History page is still temporarily hidden, and the app no longer refers to it. Files moved to the Trash can be recovered from the Trash in Finder until you empty it</li>
+</ul>
+      ]]></description>
+      <description xml:lang="zh-Hans"><![CDATA[
+<h3>这个版本的变化</h3>
+<ul>
+<li>支持 macOS 15 Sequoia 及以上版本（之前需要 macOS 26.1）</li>
+<li>清理后清空废纸篓时，会显示进度（还剩几项）和最终结果；访达在等你确认时会提示你</li>
+<li>完全磁盘访问权限的状态显示更准确：授权后会提示重新打开 MaClean，重新打开后系统数据会自动重新统计一次，读不全的分类会标出来</li>
+<li>「菜单栏外观」这项设置暂时隐藏，菜单栏小窗跟随系统外观</li>
+<li>「清理记录」页仍暂时隐藏，界面上不再提到它；移到废纸篓的文件，清空前可以在访达的废纸篓里找回</li>
+</ul>
+      ]]></description>
+      <description xml:lang="zh-Hant"><![CDATA[
+<h3>這個版本的變化</h3>
+<ul>
+<li>支援 macOS 15 Sequoia 及以上版本（之前需要 macOS 26.1）</li>
+<li>清理後清空垃圾桶時，會顯示進度（還剩幾項）和最終結果；Finder 在等你確認時會提示你</li>
+<li>完整磁碟取用權限的狀態顯示更準確：授權後會提示重新打開 MaClean，重新打開後系統資料會自動重新統計一次，讀不完整的分類會標示出來</li>
+<li>「選單列外觀」這項設定暫時隱藏，選單列小視窗跟隨系統外觀</li>
+<li>「清理記錄」頁仍暫時隱藏，介面上不再提到它；移到垃圾桶的檔案，清空前可以在 Finder 的垃圾桶裡找回</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/qinghuazs/MaCleanSite/releases/download/v1.1.2/MaClean-1.1.2.dmg" type="application/octet-stream" sparkle:edSignature="+7yeDmKLKzsPQj2+u9MnbDi1VACMokm24vvh+Ar+Bn7p7BBvkUgqSzhPh2xMdNiyRbQ/698FLXvjFj4M/YmtBw==" length="16907891" />
+    </item>
+    <item>
       <title>MaClean 1.1.1</title>
       <pubDate>Wed, 25 Nov 2026 01:47:46 +0000</pubDate>
       <sparkle:version>202611250941</sparkle:version>

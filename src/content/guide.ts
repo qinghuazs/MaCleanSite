@@ -6,6 +6,7 @@ import type { L } from '../i18n'
 
 /** 这份手册是照哪个版本的应用写的；应用改了界面或流程后，正文和这里一起改 */
 export const guideVersion = '1.1.1'
+export const guideMinMacOS = '26.1'
 
 export type GuideStep = { title?: L; text: L }
 export type GuideBlock =
