@@ -14,8 +14,8 @@
     <language>zh</language>
     <item>
       <title>MaClean 1.1.3</title>
-      <pubDate>Thu, 10 Dec 2026 08:03:59 +0000</pubDate>
-      <sparkle:version>202612101555</sparkle:version>
+      <pubDate>Thu, 10 Dec 2026 09:20:17 +0000</pubDate>
+      <sparkle:version>202612101714</sparkle:version>
       <sparkle:shortVersionString>1.1.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
       <description xml:lang="en"><![CDATA[
@@ -42,7 +42,7 @@
 <li>啟用授權時核對金鑰所屬產品，誤填其他產品的金鑰會拒絕啟用並自動歸還本次啟用名額</li>
 </ul>
       ]]></description>
-      <enclosure url="https://github.com/qinghuazs/MaCleanSite/releases/download/v1.1.3/MaClean-1.1.3.dmg" type="application/octet-stream" sparkle:edSignature="bG3+eJ2UjxsAQzWgDwKj0nPFgy7DoYc05SsP69ppsw7eIEiQuPQQvULDVa16ClOxBRBOZu126nRfO5WIAeH6Dg==" length="17652674" />
+      <enclosure url="https://github.com/qinghuazs/MaCleanSite/releases/download/v1.1.3/MaClean-1.1.3.dmg" type="application/octet-stream" sparkle:edSignature="3x2EQNeHgnp+y1Pzq2BPm1ES5sKGdfMJ4SEVKdo6cj7fxfoGhN6MeLBF7SULX1Nv4Yu9yhP+sKo2E3KVOqETCA==" length="17702007" />
     </item>
     <item>
       <title>MaClean 1.1.2</title>
