@@ -304,3 +304,63 @@ export function formatMb(mb: number, fixed = false): string {
   if (mb < 1000) return `${mb} MB`
   return fixed ? `${(mb / 1000).toFixed(2)} GB` : `${Number((mb / 1000).toFixed(2))} GB`
 }
+
+// ---------- 目录监控 ----------
+
+export type MonitoredFolderDemoFile = {
+  id: string
+  name: L
+  subdir?: L
+  gb: number
+  modified: string
+  isPackage?: boolean
+}
+
+export type MonitoredFolderDemo = {
+  id: string
+  name: L
+  path: string
+  thresholdGb: number | null
+  files: MonitoredFolderDemoFile[]
+}
+
+export const monitoredFolders: MonitoredFolderDemo[] = [
+  {
+    id: 'exports',
+    name: { zh: '视频导出', en: 'Video Exports' },
+    path: '~/Movies/Exports',
+    thresholdGb: 30,
+    files: [
+      { id: 'exp-1', name: same('Keynote_Cut_Master_4K.mov'), subdir: { zh: '发布会 / 导演版', en: 'Keynote / Director Cut' }, gb: 14.2, modified: '2026-11-28' },
+      { id: 'exp-2', name: same('Spring_Launch_Edit.fcpbundle'), gb: 9.4, modified: '2026-09-14', isPackage: true },
+      { id: 'exp-3', name: same('Product_Teaser_ProRes.mov'), subdir: { zh: '宣传片 / 成片', en: 'Promo / Masters' }, gb: 7.6, modified: '2026-12-02' },
+      { id: 'exp-4', name: same('B_Roll_Aerial_Raw.mp4'), subdir: { zh: '外景素材', en: 'Field Footage' }, gb: 5.8, modified: '2026-08-03' },
+      { id: 'exp-5', name: same('Audio_Stems_Final.wav'), subdir: { zh: '音频工程', en: 'Audio Stems' }, gb: 3.4, modified: '2026-10-19' },
+      { id: 'exp-6', name: same('Subtitle_Burnin_1080p.mp4'), gb: 2.4, modified: '2026-12-08' },
+    ],
+  },
+  {
+    id: 'archives',
+    name: { zh: '项目归档', en: 'Project Archives' },
+    path: '~/Documents/Archives',
+    thresholdGb: 40,
+    files: [
+      { id: 'arc-1', name: same('Client_Brand_Assets_2026.zip'), subdir: { zh: 'Q4 交付包', en: 'Q4 Deliverables' }, gb: 9.8, modified: '2026-11-05' },
+      { id: 'arc-2', name: same('Showcase_App.xcodeproj'), subdir: { zh: '归档源码', en: 'Legacy Source' }, gb: 6.4, modified: '2026-07-21', isPackage: true },
+      { id: 'arc-3', name: same('Design_Specs_Export.pdf'), subdir: { zh: '视觉规范', en: 'Visual Specs' }, gb: 5.2, modified: '2026-10-11' },
+      { id: 'arc-4', name: same('Raw_Screenshots_Pack.dmg'), gb: 3.2, modified: '2026-12-01' },
+    ],
+  },
+  {
+    id: 'builds',
+    name: { zh: '构建产物', en: 'Build Outputs' },
+    path: '~/Projects/Releases',
+    thresholdGb: null,
+    files: [
+      { id: 'bld-1', name: same('MaClean-1.1.2-Universal.xcarchive'), subdir: { zh: '历史归档', en: 'Release Archives' }, gb: 6.2, modified: '2026-12-04', isPackage: true },
+      { id: 'bld-2', name: same('DerivedSymbols_arm64.dSYM.zip'), subdir: { zh: '符号表备份', en: 'Debug Symbols' }, gb: 4.8, modified: '2026-11-18' },
+      { id: 'bld-3', name: same('Installer-Staging-Universal.dmg'), gb: 3.6, modified: '2026-10-29' },
+      { id: 'bld-4', name: same('CI-Coverage-Bundle.tar.gz'), subdir: { zh: '构建缓存', en: 'CI Artifacts' }, gb: 1.8, modified: '2026-09-02' },
+    ],
+  },
+]

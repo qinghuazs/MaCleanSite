@@ -28,6 +28,7 @@ export function Header({ depth }: { depth: PageDepth }) {
   const menu = [
     { href: l.section('system-data'), label: { zh: '系统数据', en: 'System Data' } },
     { href: l.section('scan'), label: { zh: '扫描结果', en: 'Scan Results' } },
+    { href: l.section('folders'), label: { zh: '目录监控', en: 'Folders' } },
     { href: l.section('uninstall'), label: { zh: '卸载应用', en: 'Uninstall Apps' } },
     { href: l.section('mcp'), label: { zh: 'MCP\u2002·\u2002AI 助手', en: 'MCP\u2002·\u2002AI Assistants' } },
     { href: l.section('pricing'), label: { zh: '价格', en: 'Pricing' } },

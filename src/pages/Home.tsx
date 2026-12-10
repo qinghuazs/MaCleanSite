@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BellRing, Check, ChevronDown, Lock, Scale, SquareTerminal } from 'lucide-react'
 import { Fragment, useState, type ReactNode } from 'react'
+import { FolderMonitorDemo } from '../components/demos/FolderMonitorDemo'
 import { McpDemo } from '../components/demos/McpDemo'
 import { ScanDemo } from '../components/demos/ScanDemo'
 import { SystemDataDemo } from '../components/demos/SystemDataDemo'
@@ -12,7 +13,7 @@ import { useLang, type L } from '../i18n'
 import { links } from '../paths'
 import { macs, purchaseUrl, site } from '../site.config'
 
-// 首页：首屏 → 功能（系统数据、扫描结果、卸载应用、MCP 四个演示）→ 由你决定 → 价格与激活 → 常见问题 → 下载
+// 首页：首屏 → 功能（系统数据、扫描结果、目录监控、卸载应用、MCP 五个演示）→ 由你决定 → 价格与激活 → 常见问题 → 下载
 
 const l = links(0)
 const comingSoon: L = { zh: '即将开放下载', en: 'Download coming soon' }
@@ -81,8 +82,8 @@ function Hero() {
           <p className="mt-5 text-[14px] leading-[26px] text-muted desk:mt-6 desk:text-[16px] desk:leading-[28px]">
             <span className="block text-balance">
               {t({
-                zh: '把去留决定权交给你的 Mac 清理工具。用空间地图看清「系统数据」，按应用逐项核对扫描结果，卸载软件时本体与数据分开处理；也可通过 MCP 接入 AI 助手，帮你解读占用、拟定清理方案。',
-                en: 'A Mac cleaner that leaves every decision to you. Map what’s inside System Data, review scan results app by app, separate apps from their data when uninstalling, or connect an AI assistant over MCP to explain disk usage and draft a cleanup plan.',
+                zh: '把去留决定权交给你的 Mac 清理工具。用空间地图看清「系统数据」，按应用逐项核对扫描结果，为常用工作目录设好容量提醒，卸载软件时本体与数据分开处理；也可通过 MCP 接入 AI 助手，帮你解读占用、拟定清理方案。',
+                en: 'A Mac cleaner that leaves every decision to you. Map what’s inside System Data, review scan results app by app, watch working folders against size thresholds, separate apps from their data when uninstalling, or connect an AI assistant over MCP to explain disk usage and draft a cleanup plan.',
               })}
             </span>
             <span className="block">
@@ -165,7 +166,7 @@ function DemoPage({ id, title, intro, fill, children }: { id: string; title: L; 
 function Features() {
   return (
     <section id="features" className="wrap pb-12 desk:pb-[86px]">
-      {/* 系统数据、扫描结果、卸载应用、MCP 各是一页（2026-11-26 按用户的意思改的）。每个演示自己标了「演示数据」 */}
+      {/* 系统数据、扫描结果、目录监控、卸载应用、MCP 各是一页。每个演示自己标了「演示数据」 */}
       <DemoPage
         id="system-data"
         title={{ zh: '系统数据：一图观全貌，方寸见分明', en: 'System Data: one map, every detail' }}
@@ -207,6 +208,17 @@ function Features() {
         }}
       >
         <ScanDemo />
+      </DemoPage>
+
+      <DemoPage
+        id="folders"
+        title={{ zh: '目录监控：常察常用处，盈满早知闻', en: 'Folders: watch working folders, tidy before they fill' }}
+        intro={{
+          zh: '为视频导出、项目归档或构建产物等常用工作目录单独设置容量阈值，每天自动检查并发送提醒。点开通知直达文件清单，按大小或最久未修改排序勾选，实时对照同一阈值刻度看清移走后的预计占用，再统一移至废纸篓。',
+          en: 'Set size thresholds for working folders such as video exports, project archives, or build outputs, with daily checks and alerts. Open a threshold notification straight into its file list, sort by largest or oldest, preview projected usage against the threshold line, and move selected items to the Trash.',
+        }}
+      >
+        <FolderMonitorDemo />
       </DemoPage>
 
       <DemoPage
