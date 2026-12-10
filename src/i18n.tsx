@@ -29,7 +29,7 @@ type LangContextValue = {
 
 const LangContext = createContext<LangContextValue | null>(null)
 
-export function LangProvider({ title, children }: { title: L; children: ReactNode }) {
+export function LangProvider({ title, description, children }: { title: L; description?: L; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(detectLang)
 
   const setLang = useCallback((next: Lang) => {
@@ -47,11 +47,15 @@ export function LangProvider({ title, children }: { title: L; children: ReactNod
     }
   }, [])
 
-  // 同步 <html lang> 与页面标题
+  // 同步 <html lang>、页面标题和 description meta
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
     document.title = title[lang]
-  }, [lang, title])
+    if (description) {
+      const meta = document.querySelector('meta[name="description"]')
+      if (meta) meta.setAttribute('content', description[lang])
+    }
+  }, [lang, title, description])
 
   const value = useMemo<LangContextValue>(() => ({ lang, setLang, t: (text) => text[lang] }), [lang, setLang])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>

@@ -81,8 +81,8 @@ function Hero() {
           <p className="mt-5 text-[14px] leading-[26px] text-muted desk:mt-6 desk:text-[16px] desk:leading-[28px]">
             <span className="block text-balance">
               {t({
-                zh: 'MaClean 是一款把去留决定权交给你的 Mac 清理工具：用空间地图看清「系统数据」，按应用逐项核对扫描结果，卸载时让应用本体和留下的数据分开处理，还可以通过 MCP 让 AI 助手帮你解读占用、拟一份清理方案。',
-                en: 'MaClean is a Mac cleaner that leaves the decisions to you: map what’s in System Data, review scan results app by app, uninstall an app separately from the data it leaves behind, and let an AI assistant explain your usage and draft a cleanup plan over MCP.',
+                zh: '把去留决定权交给你的 Mac 清理工具。用空间地图看清「系统数据」，按应用逐项核对扫描结果，卸载软件时本体与数据分开处理；也可通过 MCP 接入 AI 助手，帮你解读占用、拟定清理方案。',
+                en: 'A Mac cleaner that leaves every decision to you. Map what’s inside System Data, review scan results app by app, separate apps from their data when uninstalling, or connect an AI assistant over MCP to explain disk usage and draft a cleanup plan.',
               })}
             </span>
             <span className="block">
@@ -97,7 +97,7 @@ function Hero() {
             </ButtonLink>
           </div>
           <p className="mt-4 text-[12px] text-subtle">
-            {t({ zh: `免费扫描\u2002·\u2002macOS ${site.minMacOS}+\u2002·\u2002已通过 Apple 公证`, en: `Free to scan\u2002·\u2002macOS ${site.minMacOS}+\u2002·\u2002Notarized by Apple` })}
+            {t({ zh: `免费扫描\u2002·\u2002macOS ${site.minMacOS}+（Apple 芯片与 Intel）\u2002·\u2002已通过 Apple 公证`, en: `Free to scan\u2002·\u2002macOS ${site.minMacOS}+\u2002·\u2002Apple silicon & Intel\u2002·\u2002Notarized by Apple` })}
           </p>
         </div>
 
@@ -151,11 +151,11 @@ function DemoPage({ id, title, intro, fill, children }: { id: string; title: L; 
     >
       {/* 手机上页与页之间用一条线分开；宽屏上是翻页，不需要 */}
       <div className="border-t border-line pt-7 desk:border-t-0 desk:pt-6">
-        <h2 className="text-[27px] leading-[38px] desk:text-[36px] desk:leading-[46px]">
+        <h2 className="text-[24px] leading-[34px] desk:text-[32px] desk:leading-[42px]">
           <TitleText text={t(title)} />
         </h2>
         {/* 介绍折成两行时让两行差不多宽 */}
-        {intro && <p className="mt-2 text-[14px] leading-6 text-muted desk:text-[17px] desk:leading-[28px] desk:text-balance">{t(intro)}</p>}
+        {intro && <p className="mt-2 text-[13px] leading-[22px] text-muted desk:text-[16px] desk:leading-[26px] desk:text-balance">{t(intro)}</p>}
       </div>
       <div className={`mt-5 desk:mt-6 ${fill ? 'desk:flex desk:flex-1 desk:flex-col' : ''}`}>{children}</div>
     </div>
@@ -212,10 +212,9 @@ function Features() {
       <DemoPage
         id="uninstall"
         title={{ zh: '卸载应用：挥别旧时客，留白待新程', en: 'Uninstall Apps: part with the old, make room for the new' }}
-        // 介绍先沿用原来卡片上的说明，等用户给新的
         intro={{
-          zh: '按名称找应用，或筛出 90 天未使用的软件。网格显示应用本体大小。点图标，再决定哪些关联文件一起移到废纸篓，也可以只卸载应用本体，把数据留下。',
-          en: 'Find an app by name, or filter for apps unused for 90 days. The grid shows the size of the app itself. Click an icon, then decide which related files go to the Trash with it, or uninstall only the app and keep its data.',
+          zh: '按名称搜索，或筛出 90 天未动过的旧软件。网格标明应用本体大小，点开即可一并清理散落在资源库里的缓存与支持文件；若打算重装或留存配置，也能只移走应用本体，把本地数据原样留下。',
+          en: 'Search by name or filter for apps unused for 90 days. The grid shows each app’s bundle size—click one to review and remove its caches and support files together, or uninstall only the app and keep your settings and local data.',
         }}
       >
         <UninstallDemo />
@@ -224,11 +223,10 @@ function Features() {
       <DemoPage
         id="mcp"
         title={{ zh: 'MCP 支持：试问方寸事，智能解纷繁', en: 'MCP Support: ask about your disk, let AI untangle it' }}
-        // 介绍先沿用原来卡片上的说明和那条链接，等用户给新的
         intro={{
           zh: (
             <>
-              通过 MCP 把常用的 AI 助手接到 MaClean，让它读扫描结果、解释占用，再列一份清理方案。
+              拿不准某个目录能不能动？通过 MCP 接入 Claude Code、Codex 或 Cursor，让 AI 助手读取扫描结果、解释空间去向并拟定清理方案；提供只读、安全、完全三档权限，操作边界由你决定。
               <a href={l.section('pricing')} className="mt-1 block font-bold text-accent hover:underline desk:mt-0 desk:ml-2 desk:inline desk:whitespace-nowrap">
                 只读模式免费，查看 Pro 激活方式
                 <ArrowRight aria-hidden="true" className="ml-1.5 inline size-4 -translate-y-px" />
@@ -237,7 +235,7 @@ function Features() {
           ),
           en: (
             <>
-              Connect your AI assistant to MaClean over MCP. It can read the scan results, explain what’s using space, and draft a cleanup plan.
+              Unsure whether a folder is safe to remove? Connect Claude Code, Codex, or Cursor over MCP so your AI assistant can inspect scan results, explain what’s using space, and draft a cleanup plan—within Read-only, Safe, or Full permission boundaries you control.
               <a href={l.section('pricing')} className="mt-1 block font-bold text-accent hover:underline desk:mt-0 desk:ml-2 desk:inline desk:whitespace-nowrap">
                 Read-only mode is free. See how to activate Pro
                 <ArrowRight aria-hidden="true" className="ml-1.5 inline size-4 -translate-y-px" />
@@ -263,32 +261,32 @@ function Safety() {
       icon: <SquareTerminal aria-hidden="true" className="size-[18px] desk:size-6" />,
       title: { zh: '终端待办', en: 'Terminal Tasks' },
       text: {
-        zh: 'pnpm、Docker、Xcode 模拟器这类东西，要用它们自己的命令清。MaClean 把命令写成脚本，列出会删哪些，由你在终端里按回车执行。这类删除不经过废纸篓。',
-        en: 'Things like pnpm, Docker, and Xcode simulators have to be cleaned with their own commands. MaClean writes the commands into a script and lists what will be deleted, and you run it in Terminal and press Return to confirm. These deletions skip the Trash.',
+        zh: 'pnpm、Docker、Xcode 模拟器等需调用专用命令或管理员权限的项目，MaClean 会生成清晰列出待删路径的终端脚本，由你过目后按回车执行，完成后还可回到应用复查。此类删除不经过废纸篓。',
+        en: 'Items such as pnpm, Docker, and Xcode simulators require their own commands or administrator privileges. MaClean generates a Terminal script listing every path to delete—you review it, press Return to run, and verify the result back in the app. These deletions skip the Trash.',
       },
     },
     {
       icon: <BellRing aria-hidden="true" className="size-[18px] desk:size-6" />,
-      title: { zh: '增长监控', en: 'Growth monitoring' },
+      title: { zh: '空间与目录监控', en: 'Growth & folder monitoring' },
       text: {
-        zh: '每天记录一次磁盘占用。哪个目录突然变大、可用空间低于你设的值时，发通知提醒你；菜单栏还能显示剩余空间。这些都免费。',
-        en: 'MaClean records disk usage once a day and notifies you when a folder grows or free space drops below the threshold you set. It can also show free space in the menu bar. All of this is free.',
+        zh: '每天记录全盘占用并监控常用工作目录容量；可用空间低于阈值或工作目录超限时发通知，也可在菜单栏直接看剩余空间。统计与提醒均免费。',
+        en: 'Records daily disk usage and tracks working folders against size thresholds. Get notified when free space runs low or a folder exceeds its limit, or check free space in the menu bar—all free.',
       },
     },
     {
       icon: <Lock aria-hidden="true" className="size-[18px] desk:size-6" />,
       title: { zh: '文件不出本机', en: 'Nothing leaves your Mac' },
       text: {
-        zh: '扫描和统计都在这台 Mac 上完成，结果不上传。申请「完全磁盘访问」，是为了扫到微信、文稿这些受保护的目录。只在激活、校验许可证和检查更新时联网。',
-        en: 'Scanning and analysis happen on this Mac, and the results are never uploaded. Full Disk Access is needed to reach protected folders such as WeChat and Documents. The app only goes online to activate and verify your license and to check for updates.',
+        zh: '扫描、目录监控和统计都在这台 Mac 上完成，结果不上传。申请「完全磁盘访问」，是为了读取微信、文稿等受保护目录。只在激活、校验许可证和检查更新时联网。',
+        en: 'Scanning, folder monitoring, and analysis happen on this Mac, and results are never uploaded. Full Disk Access is only used to read protected folders such as WeChat and Documents. The app only goes online for licenses and updates.',
       },
     },
     {
       icon: <Scale aria-hidden="true" className="size-[18px] desk:size-6" />,
       title: { zh: '实际能腾出多少', en: 'What you actually get back' },
       text: {
-        zh: '移到废纸篓只是挪了地方，清空之后空间才腾出来。和别处共用数据的文件、有本地快照的时候，实际腾出的会比占用少，所以预计释放量是单独标出来的。',
-        en: 'Moving files to the Trash only relocates them. The space is freed when you empty the Trash. When files share data with other files, or local snapshots exist, you get back less than they occupy, which is why the estimated space freed is shown separately.',
+        zh: '移到废纸篓只是挪了地方，清空后空间才会腾出。若文件与别处共享底层数据，删掉也释放不了那么多，因此「预计释放」会单独标出；本地快照和清理期间的其他写入，也会影响实际可用空间的变化。',
+        en: 'Moving files to the Trash only relocates them—space is freed when you empty it. Files that share underlying data won’t free their full size, which is why estimated space freed is shown separately. Local snapshots and other disk writes can also affect the actual free space you get back.',
       },
     },
   ]
@@ -382,16 +380,16 @@ function Pricing() {
   const { t } = useLang()
   const buy = purchaseUrl()
   const free: L[] = [
-    { zh: '扫描磁盘，按应用查看扫描结果', en: 'Scan your disk and review the results app by app' },
-    { zh: '系统数据：容量条和占用空间地图', en: 'System Data: the capacity bar and the storage map' },
-    { zh: '增长监控和低空间提醒', en: 'Growth monitoring and low-space alerts' },
-    { zh: 'MCP 只读模式：让 AI 助手扫描、分析、拟清理方案', en: 'MCP read-only mode: an AI assistant can scan, analyze, and draft a cleanup plan' },
+    { zh: '扫描磁盘，按应用查看扫描结果', en: 'Scan your disk and review results app by app' },
+    { zh: '系统数据：容量条和占用空间地图', en: 'System Data: the capacity bar and storage map' },
+    { zh: '增长监控、目录容量提醒与文件预估', en: 'Growth monitoring, folder alerts, and size estimates' },
+    { zh: 'MCP 只读模式：让 AI 助手扫描、分析、拟方案', en: 'MCP read-only mode: AI scan, analysis, and planning' },
   ]
   const pro: L[] = [
-    { zh: '执行清理', en: 'Cleaning' },
-    { zh: '卸载应用', en: 'Uninstalling apps' },
-    { zh: '生成终端脚本', en: 'Terminal scripts' },
-    { zh: 'MCP 安全模式和完全模式', en: 'MCP Safe and Full modes' },
+    { zh: '执行清理与目录整理：默认移至废纸篓，可退出应用', en: 'Clean items & monitored folders (Trash by default)' },
+    { zh: '卸载应用：连同关联数据清理，或保留应用数据', en: 'Uninstall apps with related data, or keep app data' },
+    { zh: '生成终端脚本：交接需专用命令或管理员权限项', en: 'Generate Terminal scripts for command-line cleanups' },
+    { zh: 'MCP 安全与完全模式：允许 AI 助手执行受控清理', en: 'MCP Safe and Full modes for AI-assisted cleanup' },
   ]
   // 卡片不另铺底色，和页面背景一样，只靠边框分开（用户 2026-11-26 要求）
   const card = 'flex flex-col rounded-2xl border p-3.5 desk:rounded-[20px] desk:px-8 desk:py-5'
@@ -449,7 +447,7 @@ function Pricing() {
               <span className="text-[38px] leading-[43px] font-bold tracking-[-0.03em] desk:text-[42px] desk:leading-[48px]">{t(site.price)}</span>
               <span className="text-[13px] whitespace-nowrap text-muted desk:text-[14px]">{t({ zh: '一次买断', en: 'one-time purchase' })}</span>
             </p>
-            <p className="mt-3 text-[13px] text-muted desk:text-[15px]">{t({ zh: '激活许可证后解锁：', en: 'A license unlocks:' })}</p>
+            <p className="mt-3 text-[13px] text-muted desk:text-[15px]">{t({ zh: '包含免费版全部功能，并解锁：', en: 'Everything in Free, plus:' })}</p>
             <div className="-mt-1.5 desk:-mt-1">{list(pro)}</div>
             {/* 按钮和两句说明排在一行，放不下时说明折到下面 */}
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 desk:mt-auto desk:pt-4">
@@ -496,14 +494,14 @@ function Faq() {
       q: { zh: '会误删我想保留的文件吗？', en: 'Could it delete files I want to keep?' },
       a: {
         zh: '扫描只读，起初一项都没勾。建议项也由你选择，待确认的要逐项勾，「仅查看」的项目无法勾选。缓存可能重建，聊天媒体等个人内容要看清用途再选。',
-        en: 'Scanning is read-only and nothing is selected to start. You choose even the suggested items, items to review are selected one at a time, and View only items can’t be selected. Caches can be rebuilt; for personal content such as chat media, check what it is before selecting it.',
+        en: 'Scanning is read-only and nothing is selected to start. You choose even Suggested items, To review items are selected one at a time, and View only items can’t be selected. Caches can be rebuilt; for personal content such as chat media, check what it is before selecting it.',
       },
     },
     {
       q: { zh: '占用、预计释放和实际腾出的空间有何区别？', en: 'How do size, estimated freed and actual freed space differ?' },
       a: {
-        zh: '占用是整组文件的大小，预计释放是当前选择中可处理的部分。默认移到废纸篓，清空后才会腾出空间。重新下载或生成的缓存还会再次占用磁盘。',
-        en: 'Size is how big the whole group of files is; estimated freed is the part of your current selection that can be handled. By default files go to the Trash, and space is only freed once you empty it. Caches that are downloaded or rebuilt will take up space again.',
+        zh: '「占用」是文件本身的体积；「预计释放」扣除了与其他文件共享底层数据、删了也腾不出来的部分。清理默认移到废纸篓，清空后才算「实际腾出」，且可能受本地快照或同期磁盘写入影响；缓存再次生成后也会重新占空间。',
+        en: 'Size is the total footprint of the files; estimated freed subtracts shared underlying data that won’t be reclaimed when deleted. By default files move to the Trash, so space is only actually freed after you empty it—and local snapshots or concurrent disk writes can affect the net gain. Rebuilt caches will take up space again.',
       },
     },
     {
@@ -542,8 +540,8 @@ function Faq() {
     {
       q: { zh: '支持哪些 macOS 版本？', en: 'Which macOS versions are supported?' },
       a: {
-        zh: `${site.name} ${site.version} 支持 macOS ${site.minMacOS} 及以上版本。`,
-        en: `${site.name} ${site.version} supports macOS ${site.minMacOS} and later.`,
+        zh: `${site.name} ${site.version} 支持 macOS ${site.minMacOS} 及以上版本，原生支持 Apple 芯片与 Intel Mac（通用安装包）。`,
+        en: `${site.name} ${site.version} supports macOS ${site.minMacOS} and later, with native support for both Apple silicon and Intel Macs (Universal binary).`,
       },
     },
     {
@@ -661,7 +659,7 @@ function Download() {
         <h2 className="text-[30px] leading-[40px] desk:text-[52px] desk:leading-[68px]">{t({ zh: '给 Mac 留一点余地', en: 'Give your Mac some room' })}</h2>
         <DownloadButton className="mt-5 desk:mt-9" />
         <p className="mt-4 text-[11px] text-subtle desk:mt-5 desk:text-[13px]">
-          {t({ zh: `${site.name} ${site.version}\u2002·\u2002macOS ${site.minMacOS} 或更新版本`, en: `${site.name} ${site.version}\u2002·\u2002macOS ${site.minMacOS} or later` })}
+          {t({ zh: `${site.name} ${site.version}\u2002·\u2002macOS ${site.minMacOS} 或更新版本\u2002·\u2002Apple 芯片与 Intel 通用`, en: `${site.name} ${site.version}\u2002·\u2002macOS ${site.minMacOS} or later\u2002·\u2002Apple silicon & Intel` })}
         </p>
       </section>
     </div>

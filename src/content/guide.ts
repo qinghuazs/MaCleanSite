@@ -1,12 +1,13 @@
 import type { L } from '../i18n'
+import { site } from '../site.config'
 
 // 用户手册正文（中英）。界面上的名字要和应用一致：中文照应用的简体界面写，英文照应用翻译文件
 // （../MacleanAPP/MacleanAPP/Localizable.xcstrings、../maclean/Localization/Localizable.xcstrings）里的写法。
 // 正文里可以用的标记：**加粗**、`代码`、[文字](目标)；目标是 #锚点（本页）、{download}（首页下载区）或完整网址。
 
-/** 这份手册是照哪个版本的应用写的；应用改了界面或流程后，正文和这里一起改 */
-export const guideVersion = '1.1.1'
-export const guideMinMacOS = '26.1'
+/** 这份手册是照哪个版本的应用写的；随站点配置保持同步 */
+export const guideVersion = site.version
+export const guideMinMacOS = site.minMacOS
 
 export type GuideStep = { title?: L; text: L }
 export type GuideBlock =
@@ -114,7 +115,7 @@ export const guide: GuideDoc = {
             ],
             [
               { zh: '需要你确认', en: 'Needs Your Review' },
-              { zh: '逐项查看用途和删除影响。聊天媒体、离线内容和大文件等，先确认是否还需要。', en: 'Check what each item is for and what deleting it does. For chat media, offline content, large files and the like, make sure you no longer need them.' },
+              { zh: '逐项查看用途和删除影响（在应用行汇总中简写为「待确认」/`to review`）。聊天媒体、离线内容和大文件等，先确认是否还需要。', en: 'Check what each item is for and what deleting it does (shown as **to review** in the app row summary). For chat media, offline content, large files and the like, make sure you no longer need them.' },
             ],
             [
               { zh: '仅查看', en: 'View only' },
@@ -199,8 +200,8 @@ export const guide: GuideDoc = {
         {
           kind: 'p',
           text: {
-            zh: '文件移到废纸篓后，可以先保留。确认内容都可以删除时，可在结果弹窗里点「现在清空废纸篓…」，也可在关闭弹窗后从访达清空。',
-            en: "You can leave files in the Trash for a while. When you're sure everything can go, click **Empty Trash Now…** in the results window, or empty the Trash from Finder later.",
+            zh: '文件移到废纸篓后，可以先保留。确认内容都可以删除时，可在结果弹窗里点「现在清空废纸篓…」，也可在关闭弹窗后从访达清空。点击「现在清空废纸篓…」后，底栏会显示清空进度（已授予完全磁盘访问时会显示剩余顶层项数）及最终结果；如果访达正在等待确认，应用也会提示切到访达查看。',
+            en: "You can leave files in the Trash for a while. When you're sure everything can go, click **Empty Trash Now…** in the results window, or empty the Trash from Finder later. After clicking **Empty Trash Now…**, the bottom bar shows progress (including the remaining top-level item count when Full Disk Access is granted) and the final result, and lets you know if Finder is waiting for your confirmation.",
           },
         },
         { kind: 'h3', id: 'recover', text: { zh: '清空前找回文件', en: 'Recover files before emptying' } },
@@ -224,8 +225,8 @@ export const guide: GuideDoc = {
         {
           kind: 'p',
           text: {
-            zh: 'MaClean 1.1.1 暂时隐藏了「清理记录」页签。需要还原文件时，请在清空废纸篓前从访达逐项处理。',
-            en: 'MaClean 1.1.1 temporarily hides the Cleanup History tab. To restore files, do it item by item in Finder before you empty the Trash.',
+            zh: '当前版本暂时隐藏了「清理记录」页签。需要找回文件时，请在清空废纸篓前从访达的废纸篓逐项处理。',
+            en: 'The Cleanup History tab is temporarily hidden in the current version. To recover files, restore them item by item from the Trash in Finder before emptying it.',
           },
         },
         {
@@ -321,8 +322,61 @@ export const guide: GuideDoc = {
         {
           kind: 'p',
           text: {
-            zh: '地图显示目录占用。若文件共享底层数据，预计释放量可能低于占用量。废纸篓、快照和清理期间的其他磁盘写入也可能影响实际可用空间。',
-            en: 'The map shows how much space folders occupy. When files share underlying data, the estimated space freed can be lower than the space they occupy. The Trash, snapshots and other disk writes during a cleanup can also affect the space you actually get back.',
+            zh: '地图显示目录占用。如果某个分类仍有受系统保护的目录读不到，明细会标出「部分无法读取」（`Partly Unreadable`），代表实际占用可能高于显示数值。若文件共享底层数据，预计释放量可能低于占用量；废纸篓、快照和清理期间的其他磁盘写入也可能影响实际可用空间。',
+            en: 'The map shows how much space folders occupy. If a category still contains system-protected folders that cannot be read, its details show **Partly Unreadable**, meaning actual usage may be higher than shown. When files share underlying data, estimated freed space can be lower than occupied size; Trash, snapshots, and concurrent disk writes can also affect the actual free space you get back.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'folders',
+      h: { zh: '目录监控与工作目录整理', en: 'Monitor working folders' },
+      blocks: [
+        {
+          kind: 'p',
+          text: {
+            zh: '「目录监控」（英文界面名为 **Folders**）针对你主动添加的本机常用工作目录（如视频导出、项目归档或构建产物）统计占用并设定容量阈值；它与「设置 → 提醒」里每天记录全盘空间快照的「增长监控」各自独立。没开启容量提醒的目录也可以独立统计和整理。',
+            en: '**Folders** tracks disk usage and optional capacity thresholds for specific local working folders you add (such as video exports, project archives, or build outputs). It works independently of daily whole-disk growth monitoring in Settings → Alerts. Folders without a threshold set can still be analyzed and organized anytime.',
+          },
+        },
+        {
+          kind: 'steps',
+          items: [
+            {
+              title: { zh: '添加本机工作目录。', en: 'Add a local working folder.' },
+              text: {
+                zh: '点击「添加目录…」，通过系统选择器选中本机文件夹。按需要打开「容量提醒」并输入阈值（支持 `0.5` GB 等正小数）；确认后立即开始首次统计，进行中可点「取消统计」。暂不支持监控系统根目录、外置磁盘和网络卷。',
+                en: 'Click **Add Folder…** and pick a local folder. Optionally turn on **Capacity Alert** and enter a threshold in GB (positive decimals such as `0.5` are supported). Scanning starts right away and can be canceled anytime. System roots, external drives, and network volumes are not supported in this version.',
+              },
+            },
+            {
+              title: { zh: '按通知或总览进入目录。', en: 'Open from an alert or overview.' },
+              text: {
+                zh: '开启提醒后，目录每天在后台检查一次，达到或超过阈值时发一条系统通知（同一目录至少间隔 24 小时才触发下一轮）。点通知可直接打开对应目录的整理页，或从总览列表按超出量点「整理 / 查看」进入。',
+                en: 'When alerts are enabled, MaClean checks in the background once a day and sends a notification when usage reaches or exceeds the threshold (with at least a 24-hour cooldown per folder). Click the notification to jump straight to that folder, or click **Clean Up / View** from the overview.',
+              },
+            },
+            {
+              title: { zh: '排序勾选并查看预计差额。', en: 'Sort, select, and preview impact.' },
+              text: {
+                zh: '整理页可切换「最大文件优先」或「最久未修改优先」，悬停或聚焦任意文件可点「在访达中显示」。勾选后，顶部「目录占用」对照卡会实时显示整理后预计占用，以及还超出或低于阈值多少。',
+                en: 'Switch between **Largest First** and **Oldest Modified** while keeping your selection, and hover or focus any row for **Show in Finder**. Checking files updates the **Folder Usage** comparison bar above to show projected usage and how far over or below the threshold it sits.',
+              },
+            },
+            {
+              title: { zh: '确认移到废纸篓并刷新统计。', en: 'Move to Trash and refresh.' },
+              text: {
+                zh: '点击「移到废纸篓…」，核对确认列表中的文件与合计大小后提交（需已激活许可证）。MaClean 使用系统废纸篓接口移动文件，保留原目录结构中的空子目录，并在完成后重新统计；若有部分文件被占用锁定，可在结果卡点「重试失败项」。',
+                en: 'Click **Move to Trash…**, review the file list and total in the sheet, and confirm (requires an active license). Items move via the system Trash so you can put them back in Finder, empty subfolders are preserved, and the folder is reanalyzed afterward. If any locked files fail, click **Retry Failed** to retry only retryable items.',
+              },
+            },
+          ],
+        },
+        {
+          kind: 'p',
+          text: {
+            zh: '计量口径与保护：统计按本机实际分配空间计算；macOS 包（如 `.fcpbundle`、`.app`、`.xcodeproj`）作为单一条目整体处理；以 `.` 开头的隐藏项与本机未下载的 iCloud 云端占位文件不列入可勾选清单（隐藏项仍计入目录总占用）。目录内多个硬链接指向同一文件时，只有全部链接都被选中才会扣减该份占用；若部分子目录因权限受限无法读取，页面会提示并暂停整目录达标预估。',
+            en: 'Sizing & safeguards: sizes reflect actual local disk allocation. macOS packages (`.fcpbundle`, `.app`, `.xcodeproj`, etc.) are treated as single items; hidden entries starting with `.` and undownloaded iCloud placeholders are omitted from the cleanable list (hidden items still count toward total usage). Hardlinked files within the folder are only deducted when all links inside the folder are selected, and partial permission errors pause whole-folder threshold projection.',
           },
         },
       ],
@@ -342,6 +396,18 @@ export const guide: GuideDoc = {
                 en: "On the Uninstall Apps page, search by name or identifier and click the app's icon. You can also turn on the **Unused for 90 days** filter.",
               },
             },
+          ],
+        },
+        {
+          kind: 'p',
+          text: {
+            zh: '「90 天未使用」会显示系统记录的上次使用时间距今已满 90 天的应用，也会显示系统查不到使用记录的应用。刚安装且还没有使用记录的应用也可能出现在列表里。',
+            en: '**Unused for 90 days** lists apps whose last-used date recorded by macOS is at least 90 days ago, as well as apps with no recorded usage history. Newly installed apps that have no usage record yet may also appear.',
+          },
+        },
+        {
+          kind: 'steps',
+          items: [
             {
               title: { zh: '核对应用本体和附属数据。', en: 'Review the app and its data.' },
               text: {
@@ -408,7 +474,7 @@ export const guide: GuideDoc = {
           rows: [
             [
               { zh: '通用', en: 'General' },
-              { zh: '授权完全磁盘访问和访达自动化。切换界面语言、显示菜单栏剩余空间，或设置登录时启动。更改界面语言后需重启 MaClean。', en: 'Grant Full Disk Access and Finder Automation. Change the app language, show free space in the menu bar, or open MaClean at login. Restart MaClean after changing the language.' },
+              { zh: '授权完全磁盘访问和访达自动化。切换界面语言、开启菜单栏可用空间显示或设置登录时启动。开启后，顶部状态栏会显示可用空间（低于低空间阈值切换警告图标），点开纯黑小窗即可查看磁盘用量、扫描摘要、废纸篓待清空并可直接「打开 MaClean」或发起扫描。更改界面语言后需重启 MaClean。', en: 'Grant Full Disk Access and Finder Automation, change the app language, show free space in the menu bar, or open MaClean at login. When enabled, the menu bar displays free space (switching to a warning icon below your threshold); clicking it opens a pure-black popover with disk usage, scan summary, Trash size, and buttons to open MaClean or start a scan. Restart MaClean after changing the language.' },
             ],
             [
               { zh: '清理', en: 'Clean' },
@@ -446,8 +512,8 @@ export const guide: GuideDoc = {
             },
             {
               text: {
-                zh: '按 `⌘Q` 退出 MaClean，重新打开，再扫描或统计。',
-                en: 'Press `⌘Q` to quit MaClean, open it again, then scan or analyze.',
+                zh: '回到 MaClean，点提示里的「立即重启」（或按 `⌘Q` 退出后重新打开）。重新打开后，「系统数据」会自动重新统计一次；随后可再执行扫描。',
+                en: 'Return to MaClean and click **Restart Now** in the banner (or press `⌘Q` and reopen it). After reopening, System Data reanalyzes automatically; you can then run a scan.',
               },
             },
           ],
@@ -463,8 +529,8 @@ export const guide: GuideDoc = {
         {
           kind: 'p',
           text: {
-            zh: '扫描、查看结果、系统数据和增长监控（「设置 → 提醒」里的「每日记录磁盘占用」）可免费使用。执行清理和卸载应用需要激活许可证。',
-            en: 'Scanning, viewing results, System Data and growth monitoring (**Record disk usage daily** in Settings → Alerts) are free. Cleaning and uninstalling apps need an activated license.',
+            zh: '扫描、查看结果、系统数据、目录监控与预估、增长监控（「设置 → 提醒」里的「每日记录磁盘占用」）以及 MCP 只读模式可免费使用。执行清理、整理目录文件（批量移到废纸篓）、卸载应用、生成终端脚本，以及使用 MCP 安全/完全模式需要激活许可证。',
+            en: 'Scanning, viewing results, System Data, Folder Monitor sizing and estimates, growth monitoring (**Record disk usage daily** in Settings → Alerts), and MCP read-only mode are free. Cleaning, moving monitored folder items to the Trash, uninstalling apps, generating Terminal scripts, and using MCP Safe or Full mode require an activated license.',
           },
         },
         {
@@ -508,7 +574,7 @@ export const guide: GuideDoc = {
             ],
             [
               { zh: '安全（推荐）', en: 'Safe (recommended)' },
-              { zh: '包含只读操作，并允许移到废纸篓、回滚和生成终端脚本。', en: 'Everything in read-only, plus moving files to the Trash, rolling back and generating Terminal scripts.' },
+              { zh: '包含只读操作，并允许移到废纸篓、回滚和生成终端脚本。', en: 'Everything in read-only, plus moving items to the Trash, restoring them, and generating Terminal scripts.' },
             ],
             [
               { zh: '完全', en: 'Full' },

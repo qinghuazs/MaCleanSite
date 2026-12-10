@@ -1,6 +1,6 @@
 import { TriangleAlert } from 'lucide-react'
 import { Fragment, type ReactNode } from 'react'
-import { guide, guideMinMacOS, guideVersion, type GuideBlock } from '../content/guide'
+import { guide, type GuideBlock } from '../content/guide'
 import { useLang } from '../i18n'
 import { links } from '../paths'
 import { site } from '../site.config'
@@ -21,8 +21,8 @@ export function Guide() {
       <article className="max-w-[48rem]">
         <p className="text-[0.88rem] text-ink-3">
           {t({
-            zh: `适用版本 ${guideVersion} · macOS ${guideMinMacOS} 或更新版本`,
-            en: `For version ${guideVersion} · macOS ${guideMinMacOS} or later`,
+            zh: `适用版本 ${site.version} · macOS ${site.minMacOS} 或更新版本`,
+            en: `For version ${site.version} · macOS ${site.minMacOS} or later`,
           })}
         </p>
         <h1 className="mt-3 text-[2.6rem] leading-[1.1] sm:text-[3.2rem]">{t(guide.title)}</h1>

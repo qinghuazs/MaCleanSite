@@ -140,11 +140,14 @@ export function ScanDemo() {
             const open = expanded.get(app.id) ?? Boolean(q)
             const picked = suggested.filter(({ id }) => selected.has(id)).length
             const count = (kind: ScanItem['kind']) => items.filter(({ item }) => item.kind === kind).length
+            const nSug = count('suggested')
+            const nRev = count('review')
+            const nView = count('view')
             const parts = (short: boolean) =>
               [
-                count('suggested') && t({ zh: short ? `${count('suggested')} 建议` : `${count('suggested')} 项建议清理`, en: short ? `${count('suggested')} suggested` : `${count('suggested')} suggested items` }),
-                count('review') && t({ zh: short ? `${count('review')} 待确认` : `${count('review')} 项待确认`, en: short ? `${count('review')} to review` : `${count('review')} item to review` }),
-                count('view') && t({ zh: short ? `${count('view')} 仅查看` : `${count('view')} 项仅查看`, en: short ? `${count('view')} view-only` : `${count('view')} view-only item` }),
+                nSug && t({ zh: short ? `${nSug} 建议` : `${nSug} 项建议清理`, en: short ? `${nSug} suggested` : nSug === 1 ? '1 suggested item' : `${nSug} suggested items` }),
+                nRev && t({ zh: short ? `${nRev} 待确认` : `${nRev} 项待确认`, en: short ? `${nRev} to review` : nRev === 1 ? '1 item to review' : `${nRev} items to review` }),
+                nView && t({ zh: short ? `${nView} 仅查看` : `${nView} 项仅查看`, en: short ? `${nView} view-only` : nView === 1 ? '1 view-only item' : `${nView} view-only items` }),
               ]
                 .filter(Boolean)
                 .join(short ? ' · ' : '\u2002·\u2002')

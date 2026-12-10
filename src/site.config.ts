@@ -3,7 +3,7 @@
 export const site = {
   name: 'MaClean',
   /** 当前版本号，显示在下载区 */
-  version: '1.1.2',
+  version: '1.1.3',
   /** 最低系统要求 */
   minMacOS: '15.0',
 
@@ -13,7 +13,7 @@ export const site = {
   githubUrl: 'https://github.com/qinghuazs',
 
   /** dmg 下载地址（例如公开仓库的 GitHub Releases）。留空时下载按钮显示"即将开放下载" */
-  downloadUrl: 'https://github.com/qinghuazs/MaCleanSite/releases/download/v1.1.2/MaClean-1.1.2.dmg',
+  downloadUrl: 'https://github.com/qinghuazs/MaCleanSite/releases/download/v1.1.3/MaClean-1.1.3.dmg',
   /** Dodo Payments 正式环境的产品 ID（pdt_…），和应用里 LicenseConfig.productIDs[.live] 一致。留空时购买按钮显示"即将开放购买" */
   dodoProductId: 'pdt_0NrBpT8ICJhSFYA07VVg8',
   /** 测试阶段可改成 true，购买按钮走 test.checkout.dodopayments.com */
@@ -28,7 +28,7 @@ export const site = {
   /** 无理由退款天数 */
   refundDays: 3,
   /** 政策页的生效日期 */
-  policyDate: '2026-11-06',
+  policyDate: '2026-12-10',
 } as const
 
 /** 激活台数的说法：1 台时不说“最多”，英文单复数也不同 */

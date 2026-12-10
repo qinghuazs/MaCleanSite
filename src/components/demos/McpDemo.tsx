@@ -19,7 +19,7 @@ const modes: { id: Mode; label: L; hint: L; args: string[] }[] = [
   {
     id: 'safe',
     label: { zh: '安全（推荐）', en: 'Safe (recommended)' },
-    hint: { zh: '移到废纸篓、回滚和生成终端脚本。', en: 'Move items to the Trash, restore them, and generate terminal scripts.' },
+    hint: { zh: '移到废纸篓、回滚和生成终端脚本。', en: 'Move items to the Trash, restore them, and generate Terminal scripts.' },
     args: ['--mcp'],
   },
   {
